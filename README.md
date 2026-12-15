@@ -60,4 +60,4 @@ First version. It has been through simulated interviews at all three scales and 
 
 ## License
 
-No license chosen yet.
+Apache License 2.0. See [LICENSE](LICENSE).
