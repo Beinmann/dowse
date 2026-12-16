@@ -1,8 +1,48 @@
 # dowse
 
-An AI skill that turns a rough idea into a plan by interviewing you first. You give it one or two vague sentences ("a page where my team signs up for lunch", "recent tabs in my palette"). It asks short rounds of questions, challenges the hidden assumptions, and ends with a confirmed brief that a builder (you or an AI) can work from without coming back with questions. It writes no code.
+An AI skill that turns a rough idea into a plan by interviewing you first. You give it one or two vague sentences ("a page where my team signs up for lunch", "a tool that lists my open browser tabs"). It asks short rounds of questions, challenges the hidden assumptions, and ends with a confirmed brief that a builder (you or an AI) can work from without coming back with questions. It writes no code.
 
 Built for Claude Code as a skill. Inspired by [Impeccable](https://github.com/pbakaus/impeccable) (Paul Bakaus, Apache 2.0), a design skill for AI coding tools. Dowse borrows ideas, not text: interview before building, a named list of defaults the AI must refuse, deterministic checks plus an independent reviewer, and context files that later work reads.
+
+## Why
+
+Asked to build from a vague idea, an AI tends to fill the gaps with plausible guesses: invented users, extra features, a stack nobody chose. The result looks complete and solves a problem you did not have. Dowse moves the gaps to the front. It asks first, marks everything you did not say as inferred or assumed, and hands over a brief you have confirmed.
+
+## Sample session
+
+A shortened run (`personal` scale):
+
+```
+> /dowse a small command line tool to find duplicate photos
+
+I read this as: a CLI that finds duplicate photos. I assume personal scale
+(you build and use it); tell me if it is bigger. From the repo: it is empty.
+This looks small, so two or three rounds.
+
+❓ Think of the last time duplicates got in your way. What happened, and
+   what should have been different?
+
+> I merged two phone backups and had about 3000 near-identical files.
+
+Coverage: moment of use covered; the other topics open.
+Round 1 (frame):
+❓ What must this not do or become?
+❓ How will you know it works, at a glance?
+
+> It must never delete anything. Success: a list of groups I can review.
+
+Round 2:
+❓ What do you use today for this, and what is wrong with it?
+❓ Duplicates = byte-identical files only? (Recommended: yes, v1)
+...
+Challenge: "never delete" + "clean up 3000 files" conflicts unless the tool
+writes a report or moves files. Riskiest assumption: byte-identical is
+enough. Cheapest test: run `sha256sum` over one backup and count matches.
+Keep if you use it twice in a month; drop if you still sort by hand.
+
+Brief written to briefs/2026-12-16-duplicate-photos.md (checker clean,
+builder test done). Confirm, or correct one thing.
+```
 
 ## What a session looks like
 
@@ -18,14 +58,18 @@ Facts you didn't state are tagged `(inferred)` or `(assumed)`, and things you ac
 
 ## Install
 
+From a fresh clone:
+
 ```bash
+git clone <repo-url> dowse
+cd dowse
 ./install.sh                    # dry run, prints the targets
-./install.sh --project DIR      # DIR/.claude/skills/dowse
-./install.sh --global           # ~/.claude/skills/dowse
-./install.sh --uninstall-global
+./install.sh --global           # copies the skill to ~/.claude/skills/dowse
 ```
 
-Then in Claude Code, start a new session and run:
+Or install into one project only: `./install.sh --project DIR` (copies to `DIR/.claude/skills/dowse`). Remove the global copy with `./install.sh --uninstall-global`.
+
+Then start a new Claude Code session and run:
 
 ```
 /dowse <your idea, or a path to notes>
@@ -56,7 +100,7 @@ Exits non-zero on failures; warnings are advisory.
 
 ## Status
 
-First version. It has been through simulated interviews at all three scales and one live run.
+Early version, usable but young. It has been tested with simulated interviews at all three scales and one live run, and the flow may still change. Feedback and issues are welcome.
 
 ## License
 
