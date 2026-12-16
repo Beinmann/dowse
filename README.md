@@ -75,7 +75,7 @@ Then start a new Claude Code session and run:
 /dowse <your idea, or a path to notes>
 ```
 
-The skill is manual only (`disable-model-invocation`), so it never starts on its own.
+Claude can start the skill when you ask for it. If it starts interviews on its own, add `disable-model-invocation: true` to the `SKILL.md` frontmatter.
 
 ## Files
 
