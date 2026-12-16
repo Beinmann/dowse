@@ -96,7 +96,7 @@ Present a short summary (not the full file): the one-sentence job, the smallest 
 
 - Propose a stack or tool only when the user signals a preference or the choice is binding. Then propose a plain default once and record the answer or "delegated: <choice and why>".
 - Write the brief in the user's vocabulary. Add a Vocabulary section for terms you were given.
-- Sample files the user points to: read them read-only, never modify, and record only the path in the brief. In a replay test of an already-built tool, never read the finished tool or its docs: they are the answers.
+- Sample files the user points to: read them read-only, never modify, and record only the path in the brief. When testing the skill against an already-built tool, never read the finished tool or its docs: they are the answers.
 - Ask for evidence, not descriptions (a request in the message where the data topic is covered, not one of the counted questions): a path to a real sample file, a screenshot, an example of the data. The brief's Evidence on hand section lists them; a builder who cannot open a sample will guess formats.
 - If the idea turns out to be several tools, say so and offer to split into briefs; do not blend them.
 - If an existing tool may do the job, record it as the first Open decision ("try X first; build only if it cannot do A, B, C"), with the checks that decide it, or add a `Recommendation:` line under the status lines of the brief.

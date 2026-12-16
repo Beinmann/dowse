@@ -21,7 +21,7 @@ Brief habits:
 - **Scope creep by courtesy.** "While we're at it": auth, settings page, export, dark mode, multi-user, analytics. If the user did not choose it, it goes under non-goals or open decisions.
 - **Unverifiable acceptance criteria.** "Works well", "feels responsive". A criterion names an action and an observable result.
 - **Silent assumptions.** Anything unstated must carry `(inferred)` or `(assumed)`.
-- **Raised, then dropped.** A risk or conflict named in the interview (for example photo times without time zone versus video times in UTC) that never reaches the brief as a decision or an open decision.
+- **Raised, then dropped.** A risk or conflict named in the interview (for example times stored without a time zone versus times in UTC) that never reaches the brief as a decision or an open decision.
 - **Overlapping keep and drop signals.** "Keep if all pass" and "drop if more than 20 fail" leave 1-20 failures undefined. The two must partition the outcomes.
 - **Hard numbers from soft counts.** Acceptance criteria that hard-code "400" when the user said "about 400".
 - **No slice.** A plan whose first deliverable is "the whole thing".
@@ -31,5 +31,5 @@ Process habits:
 - **Building while interviewing.** No code, no scaffolds, no file other than the brief.
 - **Redirecting taste.** Pushing the user's idea toward a conventional shape.
 - **Hiding a degraded run.** If no subagent or question tool exists, say so on the first line of the report.
-- **Unmeasurable keep and drop signals.** "The tab strip is no longer my main way" has no threshold or way to count it. A signal names something observable and a number or a yes/no.
+- **Unmeasurable keep and drop signals.** "The old way is no longer my main way" has no threshold or way to count it. A signal names something observable and a number or a yes/no.
 - **Untested feasibility.** Assuming the platform allows what the user wants (a reserved shortcut, a permission, a mode) because nobody asked.

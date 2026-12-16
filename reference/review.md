@@ -26,4 +26,4 @@ Prompt:
 - Invented or unverifiable item: remove, mark `(assumed)`, or turn into an open decision.
 - If "what I would build first" differs from the slice the user described, the brief is not done.
 
-Check specifically: do the keep and drop criteria leave a gap, and does the brief resolve every risk the interview raised? (The builder test on the photo brief found both.)
+Check specifically: do the keep and drop criteria leave a gap, and does the brief resolve every risk the interview raised?
