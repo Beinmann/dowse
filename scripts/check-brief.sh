@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deterministic checks for a dowse BRIEF.md. No LLM, no network.
+# Deterministic checks for a dowse brief. No LLM, no network.
 # Usage: check-brief.sh <brief.md>
 # Exit 0: no failures (warnings may print). Exit 1: failures. Exit 2: usage error.
 set -u

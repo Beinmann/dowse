@@ -1,6 +1,6 @@
 # Brief template
 
-Copy to `BRIEF.md`. Delete sections that do not apply. Every section is an answer, not a heading to fill: if the interview did not settle it, write "Undecided" and move it to Open decisions.
+Copy to `briefs/YYYY-MM-DD-<slug>.md`. Delete sections that do not apply. Every section is an answer, not a heading to fill: if the interview did not settle it, write "Undecided" and move it to Open decisions.
 
 Provenance: unmarked facts were stated or confirmed by the user. Tag the rest `(inferred)` or `(assumed)`.
 
