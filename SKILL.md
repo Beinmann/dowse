@@ -3,7 +3,6 @@ name: dowse
 description: "Use when the user has a rough idea for a tool, feature, or project and wants to turn it into a plan by being interviewed: requirements gathering before any code. Interviews in short rounds, tracks which topics are covered, challenges hidden assumptions, and writes a confirmed, dated brief in `briefs/`. Never writes code. Not for ideas that are already specified, or for pure implementation."
 argument-hint: "[idea or path to notes] [--scale throwaway|personal|shared]"
 user-invocable: true
-disable-model-invocation: true
 ---
 
 A land surveyor walks the ground and maps boundaries before anyone builds. Do the same for an idea: interview the user until the important topics are covered, then write a brief a builder could work from without coming back with questions. You build nothing.
