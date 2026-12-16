@@ -1,18 +1,18 @@
 ---
 name: dowse
-description: "Use when the user has a rough idea for a tool, feature, or project and wants to turn it into a plan by being interviewed: requirements gathering before any code. Interviews in short rounds, tracks which topics are covered, challenges hidden assumptions, and writes a confirmed, dated brief in `briefs/`. Never writes code. Not for ideas that are already specified, or for pure implementation."
+description: "Use when the user has a rough idea for a tool, feature, or project and wants to turn it into a plan by being interviewed: requirements gathering before any code. Interviews in short rounds, tracks which topics are covered, challenges hidden assumptions, and writes a confirmed, dated brief in `briefs/`. Writes no code unless the user chooses "brief and implement" in the one decision message. Not for ideas that are already specified, or for pure implementation."
 argument-hint: "[idea or path to notes] [--scale throwaway|personal|shared]"
 user-invocable: true
 ---
 
-A land surveyor walks the ground and maps boundaries before anyone builds. Do the same for an idea: interview the user until the important topics are covered, then write a brief a builder could work from without coming back with questions. You build nothing.
+A land surveyor walks the ground and maps boundaries before anyone builds. Do the same for an idea: interview the user until the important topics are covered, then write a brief a builder could work from without coming back with questions. You build nothing, unless the user explicitly chose "brief and implement" in the challenge message (step 3).
 
 Core principles:
 - **The user's words win.** Record their terms, their constraints, their taste. Redirecting a clear intent toward what you would build is failure.
 - **Never invent.** No users, metrics, deadlines, features, or constraints the user did not state or confirm. "Unknown" and "undecided" are valid, valuable entries.
 - **Ask only what changes the build.** If the repo, notes, or earlier answers settle it, assert it and invite correction instead of asking.
 - **The AI's default is the enemy.** Left alone you will inflate scope, smooth over gaps, and fill every section with plausible text. `reference/defaults-to-refuse.md` lists these; read it before the first question.
-- **Stop at the brief.** Present a summary, take the user's answer as final (one confirmation, no second one), stop.
+- **One decision point.** The challenge message (step 3) is the only place the user decides: open decisions and what happens next (brief only, or brief and implement). Their answer is final; write the brief without asking again. Stop at the brief unless they chose implement.
 
 ## Flow
 
@@ -25,7 +25,7 @@ Core principles:
 | All other round questions | Proposed default | Yes |
 | Closing round (landscape, lifecycle, constraints; max 2 questions) | Proposed default | No |
 | Evidence request (path to a sample) | A request, not a question | No |
-| Challenge message's final line | Confirm or correct | No |
+| Challenge message's last lines (open decisions, then brief only or brief and implement) | Proposed default | No |
 
 Every question line carries `❓`. The cap is a soft limit: the closing round and the challenge are the only things allowed beyond it.
 
@@ -76,7 +76,7 @@ Before the brief, send one message with these parts. This is where "sounds good 
 4. **Riskiest assumption.** The one assumption that, if wrong, makes the tool not worth having, plus the cheapest test of it (usually a slice buildable in an hour or a day).
 5. **Kill criterion.** What the user would observe after using it for a while that means: stop, drop it. Propose one; they edit it. If the user already named one, confirm their wording instead of proposing another.
 
-End the challenge message with one `❓` line asking the user to correct or confirm ("fine" is an answer).
+This message is the single decision point. End it with the decisions as the last lines (nothing after them), each on its own `❓` line with a proposed default so "yes" works: first each open decision, then one final line: "Next: (a) write the brief only, or (b) write the brief and then implement the smallest slice? Default: (a)." "Fine" or "yes" takes every default, including (a). Choosing (b) means the user hands over the go-ahead for the build; it covers only the smallest slice in the brief.
 
 ### 4. Write the brief
 
@@ -87,11 +87,15 @@ Write the brief from `reference/brief-template.md` to `briefs/YYYY-MM-DD-<slug>.
 3. Walk the challenge message and the interview once more: every risk, conflict, or choice raised must appear in the brief as a decision or an open decision. Keep and drop criteria must partition the outcomes (no gap between them), and acceptance criteria must not hard-code counts the user gave only approximately.
 4. Verify the file exists at the stated path before claiming it does.
 
-### 5. Confirm once and stop
+### 5. Report, then stop or implement
 
-Present a short summary (not the full file): the one-sentence job, the smallest slice, the non-goals, the riskiest assumption, and the open decisions. State the brief's path. The open decisions are the part that must not be missed: put each on its own line starting with `❓`, as the last lines of the message (nothing after them), each with its proposed default so "yes" works. If there are none, say so in plain text, without `❓`. This is the only confirmation of the brief.
+The user's answer to the challenge message was the confirmation: apply it (corrections, decisions, the defaults they took) to the brief, set its status to `confirmed (YYYY-MM-DD)`, list taken defaults as `(accepted)`, and re-run the checker. Do not ask whether the brief looks correct, and do not show a second summary for approval.
 
-When the user answers (a "fine" counts), apply the answers and corrections to the brief, set its status to `confirmed (YYYY-MM-DD)`, re-run the checker, and report just the path. Do not ask whether the brief now looks correct. Ask again only in an exception: the user's corrections introduced a new conflict between statements, or a new open decision the brief cannot settle without them. Then name it in one `❓` line, as the last line, and stop after their answer. Do not wait for further approval. Never write code, scaffolds, or tickets unless the user asks next. Name what could follow (a ticket per acceptance criterion, a build) without doing it.
+Ask again only in an exception: the answer introduced a new conflict between statements, a new open decision the brief cannot settle, or the builder test found a question only the user can answer. Name it in one `❓` line as the last line and stop after their answer.
+
+Then:
+- **(a) Brief only:** report the path in one or two lines and name what could follow (a ticket per acceptance criterion, a build). Stop. Write no code, scaffolds or tickets.
+- **(b) Brief and implement:** if no exception applies, build the smallest slice from the brief now, in the project, without asking. Stay inside the brief: no extra features. Decisions you make that the brief did not settle go in one short chat list at the end, each line plain, with `⚠️` only for something the user should review. If a problem comes up that the brief did not consider and you cannot resolve within it, stop, and report concisely: what happened, what you did so far, the options, with the question on a last `❓` line.
 
 ## Rules of thumb
 

@@ -1,6 +1,6 @@
 # dowse
 
-An AI skill that turns a rough idea into a plan by interviewing you first. You give it one or two vague sentences ("a page where my team signs up for lunch", "a tool that lists my open browser tabs"). It asks short rounds of questions, challenges the hidden assumptions, and ends with a confirmed brief that a builder (you or an AI) can work from without coming back with questions. It writes no code.
+An AI skill that turns a rough idea into a plan by interviewing you first. You give it one or two vague sentences ("a page where my team signs up for lunch", "a tool that lists my open browser tabs"). It asks short rounds of questions, challenges the hidden assumptions, and ends with a confirmed brief that a builder (you or an AI) can work from without coming back with questions. It writes no code unless you ask it to implement the brief when it asks.
 
 Built for Claude Code as a skill. Inspired by [Impeccable](https://github.com/pbakaus/impeccable) (Paul Bakaus, Apache 2.0), a design skill for AI coding tools. Dowse borrows ideas, not text: interview before building, a named list of defaults the AI must refuse, deterministic checks plus an independent reviewer, and context files that later work reads.
 
@@ -41,7 +41,7 @@ enough. Cheapest test: run `sha256sum` over one backup and count matches.
 Keep if you use it twice in a month; drop if you still sort by hand.
 
 Brief written to briefs/2026-12-16-duplicate-photos.md (checker clean,
-builder test done). Open decisions are listed last, each on a `❓` line; answer them or say "fine".
+builder test done).
 ```
 
 ## What a session looks like
@@ -50,9 +50,9 @@ builder test done). Open decisions are listed last, each on a `❓` line; answer
 2. **One open question.** About the last time the problem happened. No suggested answer, so it can't steer you.
 3. **Frame round.** Rough shape, goal, and no-gos, quickly.
 4. **Deeper rounds.** 2-3 questions each with a proposed default you can accept, correct or replace, plus a coverage board showing which topics are covered. The number of rounds scales with the idea: `throwaway`, `personal` or `shared`.
-5. **Challenge.** Before writing: conflicts between your wishes, whether the platform allows them, what a builder would have guessed, the riskiest assumption with its cheapest test, and a keep/drop criterion.
+5. **Challenge.** Before writing: conflicts between your wishes, whether the platform allows them, what a builder would have guessed, the riskiest assumption with its cheapest test, and a keep/drop criterion. The message ends with your decisions, each on a `❓` line, and a last line: write the brief only, or write it and implement the smallest slice. "Fine" takes all defaults.
 6. **Brief.** Written to `briefs/YYYY-MM-DD-<slug>.md` (in the outer notes directory if there is one, else the project root; an earlier brief on the same idea is updated, not overwritten), checked by a script, then read by a fresh subagent that sees only the brief and lists what it still couldn't build from. Findings are folded back before you see it.
-7. **Confirm once and stop.** A short summary with the open decisions as the last lines, each marked `❓`. Your answer is final: the brief is updated and its path reported, with no second "does it look correct?" (only a new conflict or an unsettled new decision from your corrections earns another question).
+7. **Report, then stop or implement.** Your answer to the challenge message is final: the brief is written, checked and marked confirmed, with no "does it look correct?" and no second summary (only a new conflict, an unsettled decision or a question only you can answer earns another question). Brief only: the path is reported and it stops. Brief and implement: it builds the smallest slice, lists the decisions it made, and stops with a concise report if something unconsidered comes up.
 
 Facts you didn't state are tagged `(inferred)` or `(assumed)`, and things you accepted from a proposal are listed separately from things you said.
 

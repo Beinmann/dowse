@@ -21,7 +21,7 @@ Prompt:
 
 ## Fold the result back
 
-- Question the user alone can answer: ask it in the step 5 summary (as a `❓` line among the last lines).
+- Question the user alone can answer: ask it as a single `❓` last line before stopping (a step 5 exception).
 - Question the brief should have settled: fix the brief, from the interview, not from guessing.
 - Invented or unverifiable item: remove, mark `(assumed)`, or turn into an open decision.
 - If "what I would build first" differs from the slice the user described, the brief is not done.
