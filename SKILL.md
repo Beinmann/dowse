@@ -12,7 +12,7 @@ Core principles:
 - **Never invent.** No users, metrics, deadlines, features, or constraints the user did not state or confirm. "Unknown" and "undecided" are valid, valuable entries.
 - **Ask only what changes the build.** If the repo, notes, or earlier answers settle it, assert it and invite correction instead of asking.
 - **The AI's default is the enemy.** Left alone you will inflate scope, smooth over gaps, and fill every section with plausible text. `reference/defaults-to-refuse.md` lists these; read it before the first question.
-- **Stop at the brief.** Present it, take one correction round, stop.
+- **Stop at the brief.** Present a summary, take the user's answer as final (one confirmation, no second one), stop.
 
 ## Flow
 
@@ -87,9 +87,11 @@ Write the brief from `reference/brief-template.md` to `briefs/YYYY-MM-DD-<slug>.
 3. Walk the challenge message and the interview once more: every risk, conflict, or choice raised must appear in the brief as a decision or an open decision. Keep and drop criteria must partition the outcomes (no gap between them), and acceptance criteria must not hard-code counts the user gave only approximately.
 4. Verify the file exists at the stated path before claiming it does.
 
-### 5. Confirm and stop
+### 5. Confirm once and stop
 
-Present a short summary (not the full file): the one-sentence job, the smallest slice, the non-goals, the riskiest assumption, and the open decisions. Ask for confirmation or one round of corrections. Then stop. Never write code, scaffolds, or tickets unless the user asks next. Name what could follow (a ticket per acceptance criterion, a build) without doing it.
+Present a short summary (not the full file): the one-sentence job, the smallest slice, the non-goals, the riskiest assumption, and the open decisions. State the brief's path. The open decisions are the part that must not be missed: put each on its own line starting with `❓`, as the last lines of the message (nothing after them), each with its proposed default so "yes" works. If there are none, say so in plain text, without `❓`. This is the only confirmation of the brief.
+
+When the user answers (a "fine" counts), apply the answers and corrections to the brief, set its status to `confirmed (YYYY-MM-DD)`, re-run the checker, and report just the path. Do not ask whether the brief now looks correct. Ask again only in an exception: the user's corrections introduced a new conflict between statements, or a new open decision the brief cannot settle without them. Then name it in one `❓` line, as the last line, and stop after their answer. Do not wait for further approval. Never write code, scaffolds, or tickets unless the user asks next. Name what could follow (a ticket per acceptance criterion, a build) without doing it.
 
 ## Rules of thumb
 
