@@ -10,5 +10,5 @@ Why dowse works the way it does.
 - **Builder test is mandatory.** An isolated subagent that sees only the brief must be able to start work. This found more gaps than the interview itself.
 - **Persisted brief.** `briefs/YYYY-MM-DD-<slug>.md`, so later sessions can read it and two ideas in one project don't collide.
 - **Read-only evidence.** Sample files are read, never modified, and only their path is recorded.
-- **Stops at the brief.** No code, scaffolds or tickets unless asked next.
+- **Stops at the brief.** No code, scaffolds or tickets unless asked next. One confirmation, no second one.
 - **Model-invocable.** Claude may start it when you ask. If it starts interviews unprompted, add `disable-model-invocation: true` to the frontmatter.

@@ -41,7 +41,7 @@ enough. Cheapest test: run `sha256sum` over one backup and count matches.
 Keep if you use it twice in a month; drop if you still sort by hand.
 
 Brief written to briefs/2026-12-16-duplicate-photos.md (checker clean,
-builder test done). Confirm, or correct one thing.
+builder test done). Open decisions are listed last, each on a `❓` line; answer them or say "fine".
 ```
 
 ## What a session looks like
@@ -52,7 +52,7 @@ builder test done). Confirm, or correct one thing.
 4. **Deeper rounds.** 2-3 questions each with a proposed default you can accept, correct or replace, plus a coverage board showing which topics are covered. The number of rounds scales with the idea: `throwaway`, `personal` or `shared`.
 5. **Challenge.** Before writing: conflicts between your wishes, whether the platform allows them, what a builder would have guessed, the riskiest assumption with its cheapest test, and a keep/drop criterion.
 6. **Brief.** Written to `briefs/YYYY-MM-DD-<slug>.md` (in the outer notes directory if there is one, else the project root; an earlier brief on the same idea is updated, not overwritten), checked by a script, then read by a fresh subagent that sees only the brief and lists what it still couldn't build from. Findings are folded back before you see it.
-7. **Confirm and stop.**
+7. **Confirm once and stop.** A short summary with the open decisions as the last lines, each marked `❓`. Your answer is final: the brief is updated and its path reported, with no second "does it look correct?" (only a new conflict or an unsettled new decision from your corrections earns another question).
 
 Facts you didn't state are tagged `(inferred)` or `(assumed)`, and things you accepted from a proposal are listed separately from things you said.
 
